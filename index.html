@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParsaTech · PT-002 — AI Content Assistant</title>
+  <meta name="description" content="PT-002 is ParsaTech's AI content assistant: generate blog posts, social captions, product descriptions and emails from one clean dashboard." />
+
+  <!-- Fonts: Sora (display), Inter (body), JetBrains Mono (utility / code accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/landing.css" />
+</head>
+<body>
+
+  <!-- Spec strip: the recurring ParsaTech "product plate" motif -->
+  <div class="spec-strip">
+    <div class="container spec-strip__inner">
+      <span><span class="spec-strip__dot"></span>PT-002</span>
+      <span class="spec-strip__sep">/</span>
+      <span>AI Content Assistant</span>
+      <span class="spec-strip__sep">/</span>
+      <span>ParsaTech Labs</span>
+      <span class="spec-strip__sep">/</span>
+      <span>Status: Active</span>
+    </div>
+  </div>
+
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
+        </span>
+        <span>
+          ParsaTech
+          <span class="brand__tagline">Code · AI · Digital Solutions</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#tools">Product</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="#faq" class="btn btn-secondary btn-sm">Learn more</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Launch Dashboard</a>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile nav panel, toggled by nav-toggle -->
+    <div class="container" id="mobile-nav" hidden style="padding-bottom: 16px; display:flex; flex-direction:column; gap:14px;">
+      <a href="#tools">Product</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="dashboard.html" class="btn btn-primary btn-sm" style="width:100%;">Launch Dashboard</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================= HERO ============================= -->
+    <section class="hero container">
+      <div class="hero__grid">
+        <div>
+          <div class="hero__eyebrow">
+            <span class="badge badge--blue">
+              <svg class="icon" viewBox="0 0 24 24" style="width:13px;height:13px;"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/><circle cx="12" cy="12" r="2.4"/></svg>
+              ParsaTech / PT-002
+            </span>
+          </div>
+          <h1>Your <em>AI writing team</em>, minus the team.</h1>
+          <p class="hero__sub">
+            PT-002 turns a topic, a tone and a few keywords into publish-ready blog posts,
+            social captions, product copy and emails — drafted in seconds, refined in your voice.
+          </p>
+          <div class="hero__actions">
+            <a href="dashboard.html" class="btn btn-primary">
+              Launch Dashboard
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#tools" class="btn btn-secondary">See what it generates</a>
+          </div>
+          <div class="hero__stats">
+            <div><strong>04</strong><span>Content tools</span></div>
+            <div><strong>100%</strong><span>Client-side demo</span></div>
+            <div><strong>&lt;2s</strong><span>Avg. generation time</span></div>
+          </div>
+        </div>
+
+        <div class="hero__terminal-wrap">
+          <div class="terminal" id="hero-terminal">
+            <div class="terminal__bar">
+              <div class="terminal__dots"><span></span><span></span><span></span></div>
+              <div class="terminal__title">content-assistant — live preview</div>
+              <div style="width:54px" aria-hidden="true"></div>
+            </div>
+            <div class="terminal__body">
+              <div><span class="terminal__prompt">&gt;</span> <span class="terminal__field" id="term-tool-label">generate blog-post</span></div>
+              <div style="margin-top: 10px;">
+                <span class="terminal__field">topic:</span>
+                <span class="terminal__value" id="term-topic"></span><span class="terminal__cursor" id="term-topic-cursor"></span>
+              </div>
+              <div class="terminal__output" id="term-output"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= TOOLS ============================= -->
+    <section class="section container" id="tools">
+      <div class="section-head reveal">
+        <span class="badge">Four tools, one dashboard</span>
+        <h2>Every format your content calendar needs.</h2>
+        <p class="text-secondary">Each tool is tuned for its format, not a single generic prompt box stretched four ways.</p>
+      </div>
+      <div class="tool-grid" id="tool-grid"><!-- populated by landing.js from toolsData.js --></div>
+    </section>
+
+    <!-- ============================= HOW IT WORKS ============================= -->
+    <section class="section container" id="how-it-works">
+      <div class="section-head reveal">
+        <span class="badge">The workflow</span>
+        <h2>Three steps, start to finish.</h2>
+        <p class="text-secondary">The same flow underneath every tool in the dashboard.</p>
+      </div>
+      <div class="process">
+        <div class="process-step card reveal">
+          <span class="process-step__index">01 — Describe</span>
+          <h3>Tell it what you need</h3>
+          <p class="text-secondary">Give it a topic, a tone and any specifics — audience, keywords, platform. No prompt-writing required.</p>
+        </div>
+        <div class="process-step card reveal">
+          <span class="process-step__index">02 — Generate</span>
+          <h3>Watch it write</h3>
+          <p class="text-secondary">Content streams into the output panel in real time, structured for the format you picked.</p>
+        </div>
+        <div class="process-step card reveal">
+          <span class="process-step__index">03 — Refine &amp; export</span>
+          <h3>Make it yours</h3>
+          <p class="text-secondary">Regenerate for a different angle, then copy the result straight into your workflow.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= FAQ / CTA ============================= -->
+    <section class="section container" id="faq">
+      <div class="cta-band reveal">
+        <h2>Ready to see PT-002 write?</h2>
+        <p class="text-secondary">No account, no setup. The dashboard is open and ready to generate.</p>
+        <div class="cta-band__actions">
+          <a href="dashboard.html" class="btn btn-primary">Launch Dashboard</a>
+          <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn-secondary">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <span class="brand__mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
+            </span>
+            <span>ParsaTech</span>
+          </a>
+          <p>Code · AI · Digital Solutions. PT-002 is a portfolio build from ParsaTech Labs demonstrating applied AI product design.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#tools">Content tools</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="dashboard.html#blog">Blog posts</a></li>
+            <li><a href="dashboard.html#caption">Social captions</a></li>
+            <li><a href="dashboard.html#product">Product copy</a></li>
+            <li><a href="dashboard.html#email">Email assistant</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ParsaTech</h4>
+          <ul>
+            <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="README.md">Documentation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ParsaTech Labs. Built for portfolio &amp; demonstration purposes.</span>
+        <span>PT-002 · Build 2026.07</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+/* ==========================================================================
+   ParsaTech / PT-002 — Design Tokens
+   Every color, type and spacing decision in this project traces back here.
+   Change a value once, it propagates everywhere. Do not hardcode hex codes
+   or px values for these properties elsewhere in the codebase.
+   ========================================================================== */
+
+:root {
+  /* ---- Background layers (near-black, faint blue tint) ------------------ */
+  --bg-base: #06070b;          /* page background */
+  --bg-surface: #0f1219;       /* cards, panels */
+  --bg-surface-2: #151a24;     /* nested / elevated surfaces */
+  --bg-surface-hover: #1a2130; /* hover state for surfaces */
+  --bg-overlay: rgba(6, 7, 11, 0.85);
+
+  /* ---- Borders ------------------------------------------------------------ */
+  --border-hairline: #1f2530;
+  --border-hairline-strong: #2b3446;
+  --border-focus: #4ea1ff;
+
+  /* ---- ParsaTech blue system ---------------------------------------------- */
+  --blue-deep: #1c4bd6;     /* pressed / depth */
+  --blue-primary: #2f6fef;  /* primary brand blue */
+  --blue-bright: #55a6ff;   /* highlight / glow */
+  --blue-glow: rgba(47, 111, 239, 0.35);
+  --blue-glow-soft: rgba(47, 111, 239, 0.14);
+  --blue-tint-05: rgba(79, 161, 255, 0.05);
+  --blue-tint-10: rgba(79, 161, 255, 0.1);
+
+  /* ---- Text ----------------------------------------------------------------- */
+  --text-primary: #eceff4;
+  --text-secondary: #a4acbe;
+  --text-muted: #838b9e;
+  --text-faint: #5b6478;
+  --text-on-blue: #ffffff;
+
+  /* ---- Status accents (used sparingly) --------------------------------------- */
+  --status-success: #3ddc97;
+  --status-warning: #f2b84b;
+  --status-danger: #f2685b;
+
+  /* ---- Typography ------------------------------------------------------------ */
+  --font-display: 'Sora', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* ---- Type scale (fluid via clamp) -------------------------------------- */
+  --fs-display-xl: clamp(2.75rem, 2rem + 3.2vw, 5rem);
+  --fs-display-lg: clamp(2.1rem, 1.6rem + 2vw, 3.25rem);
+  --fs-display-md: clamp(1.6rem, 1.35rem + 1vw, 2.25rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-body-lg: 1.125rem;
+  --fs-body: 1rem;
+  --fs-body-sm: 0.875rem;
+  --fs-caption: 0.75rem;
+
+  /* ---- Spacing scale ----------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ---- Radius -------------------------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 999px;
+
+  /* ---- Elevation / glow ------------------------------------------------------ */
+  --shadow-elev-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-elev-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-elev-3: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --glow-blue-sm: 0 0 0 1px rgba(79, 161, 255, 0.18), 0 0 24px rgba(47, 111, 239, 0.16);
+  --glow-blue-lg: 0 0 0 1px rgba(79, 161, 255, 0.2), 0 0 60px rgba(47, 111, 239, 0.28);
+
+  /* ---- Motion ---------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-med: 320ms;
+  --dur-slow: 640ms;
+
+  /* ---- Layout ------------------------------------------------------------------ */
+  --container-max: 1200px;
+  --sidebar-width: 264px;
+  --sidebar-width-collapsed: 76px;
+  --topbar-height: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

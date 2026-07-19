@@ -1,0 +1,25 @@
+{
+  "name": "pt-002-ai-content-assistant",
+  "version": "1.0.0",
+  "description": "ParsaTech PT-002 — AI Content Assistant. A static, zero-backend demo of an AI-powered content creation dashboard (blog posts, social captions, product descriptions, emails).",
+  "private": true,
+  "license": "MIT",
+  "author": "ParsaTech",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx http-server . -p 5500 -c-1"
+  },
+  "keywords": [
+    "parsatech",
+    "ai",
+    "content-generation",
+    "dashboard",
+    "portfolio",
+    "vanilla-js"
+  ],
+  "homepage": "https://github.com/your-username/pt-002-ai-content-assistant#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/pt-002-ai-content-assistant.git"
+  }
+}
